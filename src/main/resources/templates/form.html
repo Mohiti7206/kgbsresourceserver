@@ -1,0 +1,59 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8">-->
+<!--  <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Form</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+    form {
+        max-width: 400px;
+        margin: auto;
+    }
+    input {
+        display: block;
+        width: 100%;
+        margin-bottom: 15px;
+        padding: 8px;
+    }
+    button {
+        padding: 8px 16px;
+    }
+    .message {
+        color: green;
+        text-align: center;
+        margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Register User</h2>
+
+<form th:action="@{/submitForm}" th:object="${user}" method="post">
+  <label for="name">Name:</label>
+  <input type="text" th:field="*{name}" placeholder="Enter name" id="name"/>
+
+  <label for="email">Email:</label>
+  <input type="email" th:field="*{email}" placeholder="Enter email" id="email"/>
+
+  <button type="submit">Submit</button>
+</form>
+
+<!-- Optional: success message -->
+<div th:if="${message}" class="message" th:text="${message}"></div>
+
+</body>
+</html>
